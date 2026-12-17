@@ -385,3 +385,57 @@ button span {
         padding: 25px;
     }
 }
+
+/* ESTRELLAS FUGACES */
+
+.shooting-star {
+    position: absolute;
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(90deg, white, transparent);
+    box-shadow: 0 0 10px white;
+    transform: rotate(-35deg);
+    animation: shooting 2s linear forwards;
+    z-index: 2;
+    pointer-events: none;
+}
+
+@keyframes shooting {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) rotate(-35deg);
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-180px, 180px) rotate(-35deg);
+    }
+}
+
+/* DESTELLOS AL TOCAR */
+
+.click-sparkle {
+    position: fixed;
+    color: #ffc8ff;
+    font-size: 22px;
+    pointer-events: none;
+    z-index: 100;
+    text-shadow: 0 0 15px #e5aaff;
+    animation: clickEffect 1s ease forwards;
+}
+
+@keyframes clickEffect {
+    0% {
+        opacity: 1;
+        transform: scale(0.5) rotate(0deg);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(2) rotate(90deg) translateY(-30px);
+    }
+}
